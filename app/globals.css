@@ -322,7 +322,6 @@ img { display: block; }
     var(--color-surface-sheet);
 }
 .pitch .logo { align-self: stretch; }
-.pitch-orb { width: 200px; height: 200px; animation: breathe 6s ease-in-out infinite; }
 .pitch p { font-size: clamp(22px, 2.3vw, 28px); font-weight: 500; line-height: 1.28; letter-spacing: -0.02em; }
 
 /* FAQ */

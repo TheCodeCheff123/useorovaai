@@ -7,6 +7,7 @@ import { HeroCopy, HeroItem, HeroOrbStage, PartnersIntro } from "@/components/He
 import HeroOrb from "@/components/HeroOrb";
 import { Item, MotionHead, Reveal, ScrollProgress, SplitTitle, Stagger, popIn } from "@/components/motion";
 import Nav from "@/components/Nav";
+import TalkingOrb from "@/components/TalkingOrb";
 import { AccessList, LocalCommands, TransactionHub, VoiceFlow } from "@/components/Showcase";
 import { Button, Icon, Logo } from "@/components/ui";
 import { HoldToUnlock, MarketChart, Permissions } from "@/components/Widgets";
@@ -237,7 +238,7 @@ export default function Home() {
               }}
             >
               <Logo large />
-              <img className="pitch-orb" src="/orb-app.svg" alt="" width={200} height={200} />
+              <TalkingOrb src="/orb-app.svg" />
               <p>Join the developers bringing voice to their dApps, and reach users in a new way.</p>
             </Reveal>
           </div>
