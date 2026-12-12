@@ -1,0 +1,35 @@
+// Cloudflare Workers config for the OpenNext adapter.
+// See https://opennext.js.org/cloudflare/get-started
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "orova-ai",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    // Node.js APIs, which the Next.js server needs.
+    "nodejs_compat",
+    // Lets the contact route fetch the public webhook URL.
+    "global_fetch_strictly_public"
+  ],
+  // Static files (pages, JS, CSS, images) built by OpenNext. Do not change.
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      // Must match "name" above.
+      "service": "orova-ai"
+    }
+  ],
+  // Resizes the phone screenshot on the download page through Cloudflare Images.
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // CONTACT_WEBHOOK_URL is a secret: set it in the dashboard or with
+  // `npx wrangler secret put CONTACT_WEBHOOK_URL`, never in this file.
+}

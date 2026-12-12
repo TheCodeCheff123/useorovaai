@@ -1,0 +1,3 @@
+NEXTJS_ENV=development
+# Optional: test the contact form locally with `npm run preview`.
+# CONTACT_WEBHOOK_URL=

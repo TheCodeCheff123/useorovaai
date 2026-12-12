@@ -70,3 +70,36 @@ npm run dev
   ### Technical Note
 
   This project uses TypeScript for type safety and improved developer experience. Ensure you have TypeScript installed and properly configured in your development environment.
+
+## Deploying to Cloudflare Workers
+
+The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare),
+so the contact form's `/api/contact` route keeps working. Config lives in `wrangler.jsonc` and
+`open-next.config.ts`. The build output is `.open-next/` (the Worker is `.open-next/worker.js`, static
+files are `.open-next/assets`); you never set it by hand.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Normal Next.js dev server |
+| `npm run preview` | Builds for Cloudflare and runs it locally in the Workers runtime (port 8787) |
+| `npm run deploy` | Builds and deploys to Cloudflare (run `npx wrangler login` once first) |
+
+### Deploy from GitHub (Workers Builds)
+
+In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, then set:
+
+- **Root directory:** the folder that holds this `package.json` (for example `orova-ai`) if it isn't the repo root
+- **Build command:** `npx @opennextjs/cloudflare build`
+- **Deploy command:** `npx @opennextjs/cloudflare deploy`
+
+The Worker name in the dashboard must match `"name"` in `wrangler.jsonc` (`orova-ai`).
+
+### Contact form secret
+
+Set `CONTACT_WEBHOOK_URL` as a secret in **your Worker → Settings → Variables and Secrets**, or run:
+
+```bash
+npx wrangler secret put CONTACT_WEBHOOK_URL
+```
+
+For local `npm run preview`, put it in `.dev.vars` (gitignored; see `.dev.vars.example`).
