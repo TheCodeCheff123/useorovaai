@@ -1,0 +1,139 @@
+/* Download page: one screen tall, phone on the right. */
+.dl {
+  --phone-w: min(330px, calc((100svh - 150px) * 0.485));
+  position: relative; isolation: isolate; height: 100svh; min-height: 620px; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(45% 60% at 78% 55%, rgba(151, 27, 178, 0.45), rgba(151, 27, 178, 0)),
+    radial-gradient(40% 50% at 10% 100%, rgba(74, 22, 150, 0.55), rgba(74, 22, 150, 0)),
+    var(--color-bg);
+}
+
+/* Drifting aurora blobs */
+.dl-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(70px); opacity: 0.7; }
+.dl-aurora span { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
+.dl-aurora span:nth-child(1) { width: 38vw; height: 38vw; left: 55%; top: -12%; background: rgba(108, 242, 179, 0.22); animation: drift 18s ease-in-out infinite alternate; }
+.dl-aurora span:nth-child(2) { width: 34vw; height: 34vw; left: 68%; top: 45%; background: rgba(201, 59, 247, 0.35); animation: drift 22s ease-in-out -6s infinite alternate-reverse; }
+.dl-aurora span:nth-child(3) { width: 30vw; height: 30vw; left: -8%; top: 30%; background: rgba(96, 20, 160, 0.4); animation: drift 26s ease-in-out -3s infinite alternate; }
+@keyframes drift { to { transform: translate(-8vw, 6vh) scale(1.15); } }
+
+.dl-top { height: 72px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; }
+.dl-back { font-size: 15px; font-weight: 500; color: var(--color-text-soft); padding: 10px 0; transition: color 0.2s; }
+.dl-back:hover { color: #fff; }
+
+.dl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-height: 0; }
+
+.dl-copy { display: grid; gap: 22px; justify-items: start; max-width: 540px; }
+.dl-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border-radius: var(--radius-full);
+  background: var(--color-secondary); border: 1px solid var(--color-border-strong); font-size: 14px; font-weight: 500; color: var(--color-text-soft);
+}
+.dl h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1.04; letter-spacing: -0.025em; }
+.dl-grad {
+  background: linear-gradient(90deg, #6cf2b3, #ed9aff 55%, #c93bf7);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-size: 200% 100%; animation: grad-pan 6s ease-in-out infinite alternate;
+}
+@keyframes grad-pan { to { background-position: 100% 0; } }
+.dl-copy > p { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.6; color: var(--color-text-soft); max-width: 470px; }
+
+.stores { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.store {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 12px;
+  height: 62px; padding: 0 24px 0 18px; border-radius: 16px;
+  background: linear-gradient(180deg, #17121f, #0a070f); border: 1px solid rgba(237, 200, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 14px 40px -12px rgba(151, 27, 178, 0.6);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.store::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transition: transform 0.7s ease;
+}
+.store:hover { border-color: rgba(237, 154, 255, 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 50px -10px rgba(190, 70, 240, 0.75); }
+.store:hover::after { transform: translateX(120%); }
+.store svg { flex: none; }
+.store span { display: grid; line-height: 1.1; }
+.store small { font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-soft); }
+.store b { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+
+.dl-perks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 4px; }
+.dl-perks li { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--color-text-muted); }
+
+/* Stage */
+.dl-stage { position: relative; height: 100%; min-height: 0; display: grid; place-items: center; }
+.dl-orb { position: absolute; width: calc(var(--phone-w) * 2.1); height: auto; pointer-events: none; }
+.phone-wrap { position: relative; z-index: 1; transform-style: preserve-3d; }
+.phone-float { animation: phone-float 7s ease-in-out infinite; }
+@keyframes phone-float { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-16px) rotate(1deg); } }
+
+.dl-chip {
+  position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+  padding: 13px 17px; font-size: 15px; font-weight: 500; line-height: 1.3;
+  border: 1px solid var(--color-border-strong); backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.8);
+}
+.dl-chip-you { left: calc(50% + var(--phone-w) * 0.32); top: 20%; background: rgba(84, 38, 124, 0.88); border-radius: 20px 20px 4px 20px; }
+.dl-chip-orova { right: calc(50% + var(--phone-w) * 0.34); top: 52%; background: rgba(20, 10, 36, 0.88); border-radius: 20px 20px 20px 4px; }
+.dl-chip-safe { left: calc(50% + var(--phone-w) * 0.4); bottom: 18%; background: rgba(12, 7, 22, 0.85); border-radius: var(--radius-full); color: var(--color-positive); font-size: 14px; }
+
+/* ---------- iPhone 16 ---------- */
+.iphone {
+  --w: var(--phone-w);
+  position: relative; width: var(--w); aspect-ratio: 71.6 / 147.6;
+  border-radius: calc(var(--w) * 0.168); padding: calc(var(--w) * 0.012);
+  background: linear-gradient(145deg, #6b6378 0%, #24202d 22%, #3a3446 50%, #1b1822 75%, #5d566a 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 50px 100px -30px rgba(0, 0, 0, 0.9),
+    0 30px 120px -20px rgba(151, 27, 178, 0.55);
+}
+.iphone-body { position: relative; width: 100%; height: 100%; border-radius: calc(var(--w) * 0.157); background: #050407; padding: calc(var(--w) * 0.036); box-shadow: inset 0 0 0 1.5px #000; }
+.iphone-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--w) * 0.125); background: #000; }
+.iphone-screen img { object-fit: cover; object-position: top; }
+.iphone-glare {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 28%, transparent 40%);
+}
+.iphone-island {
+  position: absolute; left: 50%; top: calc(var(--w) * 0.062); translate: -50% 0;
+  width: calc(var(--w) * 0.3); height: calc(var(--w) * 0.088); border-radius: 999px; background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.iphone-island::after {
+  content: ""; position: absolute; right: 18%; top: 50%; width: calc(var(--w) * 0.03); aspect-ratio: 1; translate: 0 -50%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3a5c, #0a0d16 60%);
+}
+.iphone-btn { position: absolute; width: calc(var(--w) * 0.011); border-radius: 2px; background: linear-gradient(90deg, #4a4456, #2a2632); }
+.iphone-action { left: calc(var(--w) * -0.009); top: 18%; height: 4.2%; }
+.iphone-vol-up { left: calc(var(--w) * -0.009); top: 26%; height: 8%; }
+.iphone-vol-down { left: calc(var(--w) * -0.009); top: 36%; height: 8%; }
+.iphone-power { right: calc(var(--w) * -0.009); top: 29%; height: 12%; }
+.iphone-camera { right: calc(var(--w) * -0.007); top: 62%; height: 6%; width: calc(var(--w) * 0.008); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .dl-chip-orova { right: auto; left: 0; }
+}
+@media (max-width: 860px) {
+  .dl { --phone-w: min(290px, 72vw); height: 100svh; }
+  .dl-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 28px; padding-top: 12px; }
+  .dl-copy { justify-items: center; text-align: center; margin-inline: auto; gap: 16px; }
+  .dl h1 { font-size: clamp(38px, 11vw, 56px); }
+  .dl-copy > p { font-size: 15.5px; }
+  .stores { justify-content: center; gap: 10px; }
+  .store { height: 54px; padding: 0 16px 0 14px; gap: 10px; border-radius: 14px; }
+  .store svg { width: 24px; height: 24px; }
+  .store b { font-size: 17px; }
+  .store small { font-size: 10px; }
+  .dl-perks { justify-content: center; }
+  .dl-stage { align-items: start; }
+  .dl-chip { font-size: 13px; padding: 10px 13px; }
+  .dl-chip-you { left: auto; right: 0; top: 6%; }
+  .dl-chip-orova { left: 0; top: 30%; }
+  .dl-chip-safe { display: none; }
+}
+@media (max-width: 860px) and (max-height: 760px) {
+  .dl-copy > p, .dl-perks { display: none; }
+}
