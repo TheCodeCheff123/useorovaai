@@ -1,3 +1,2 @@
-NEXTJS_ENV=development
-# Optional: test the contact form locally with `npm run preview`.
-# CONTACT_WEBHOOK_URL=
+# Local secrets for `npm run preview` (wrangler pages dev). Never commit .dev.vars.
+CONTACT_WEBHOOK_URL=

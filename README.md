@@ -71,35 +71,30 @@ npm run dev
 
   This project uses TypeScript for type safety and improved developer experience. Ensure you have TypeScript installed and properly configured in your development environment.
 
-## Deploying to Cloudflare Workers
+## Deploying to Cloudflare Pages
 
-The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare),
-so the contact form's `/api/contact` route keeps working. Config lives in `wrangler.jsonc` and
-`open-next.config.ts`. The build output is `.open-next/` (the Worker is `.open-next/worker.js`, static
-files are `.open-next/assets`); you never set it by hand.
+The site is a static export (`output: "export"` in `next.config.ts`). `npm run build` writes it to `out/`.
+The contact form's server code is a Pages Function in `functions/api/contact.ts`, which Pages deploys
+automatically at `/api/contact`.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Normal Next.js dev server |
-| `npm run preview` | Builds for Cloudflare and runs it locally in the Workers runtime (port 8787) |
-| `npm run deploy` | Builds and deploys to Cloudflare (run `npx wrangler login` once first) |
+### Pages project settings
 
-### Deploy from GitHub (Workers Builds)
+In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, then set:
 
-In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, then set:
-
-- **Root directory:** the folder that holds this `package.json` (for example `orova-ai`) if it isn't the repo root
-- **Build command:** `npx @opennextjs/cloudflare build`
-- **Deploy command:** `npx @opennextjs/cloudflare deploy`
-
-The Worker name in the dashboard must match `"name"` in `wrangler.jsonc` (`orova-ai`).
+- **Framework preset:** None
+- **Build command:** `npm run build`
+- **Build output directory:** `out`
+- **Root directory:** leave empty (this `package.json` is at the repo root)
 
 ### Contact form secret
 
-Set `CONTACT_WEBHOOK_URL` as a secret in **your Worker → Settings → Variables and Secrets**, or run:
+Add `CONTACT_WEBHOOK_URL` as a secret in **your Pages project → Settings → Variables and Secrets**
+(Production), then redeploy. Until it is set, the form tells visitors their message didn't send.
 
-```bash
-npx wrangler secret put CONTACT_WEBHOOK_URL
-```
+### Local commands
 
-For local `npm run preview`, put it in `.dev.vars` (gitignored; see `.dev.vars.example`).
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Next.js dev server. The contact form can't send here, because `/api/contact` only exists on Pages. |
+| `npm run build` | Builds the static site into `out/` |
+| `npm run preview` | Builds, then serves `out/` with the Pages runtime on port 8788, including the contact function. Put `CONTACT_WEBHOOK_URL` in `.dev.vars` (see `.dev.vars.example`) to test sending. |

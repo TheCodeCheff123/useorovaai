@@ -185,7 +185,7 @@ function IPhone16() {
       <span className="iphone-btn iphone-camera" />
       <div className="iphone-body">
         <div className="iphone-screen">
-          <Image src="/screens/home.png" alt="" fill sizes="(max-width: 860px) 70vw, 340px" priority />
+          <Image src="/screens/home.webp" alt="" fill sizes="(max-width: 860px) 70vw, 340px" priority />
           <span className="iphone-glare" />
         </div>
         <span className="iphone-island" />
