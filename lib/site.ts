@@ -1,5 +1,6 @@
 export const APP_URL = "https://heysolana.yraylabs.fun/download";
 export const DOWNLOAD_PATH = "/download";
+export const DEMO_PATH = "/demo";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.maskyray.heysolana";
 // No App Store listing is known yet, so this falls back to the existing download page.
 export const APP_STORE_URL = APP_URL;

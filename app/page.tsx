@@ -11,7 +11,7 @@ import TalkingOrb from "@/components/TalkingOrb";
 import { AccessList, LocalCommands, TransactionHub, VoiceFlow } from "@/components/Showcase";
 import { Button, Icon, Logo } from "@/components/ui";
 import { HoldToUnlock, MarketChart, Permissions } from "@/components/Widgets";
-import { DISCORD_URL, DOWNLOAD_PATH } from "@/lib/site";
+import { DEMO_PATH, DISCORD_URL, DOWNLOAD_PATH } from "@/lib/site";
 
 const PARTNERS = [
   { name: "Solana Foundation", file: "solana-foundation", w: 159.25 },
@@ -37,7 +37,7 @@ const FAQS: [string, string][] = [
 ];
 
 const FOOTER = [
-  { title: "Product", links: [["Get app", DOWNLOAD_PATH], ["Features", "#learn"], ["Security", "#security"], ["Roadmap", "#roadmap"]] },
+  { title: "Product", links: [["Get app", DOWNLOAD_PATH], ["Try the demo", DEMO_PATH], ["Features", "#learn"], ["Security", "#security"], ["Roadmap", "#roadmap"]] },
   { title: "Community", links: [["X (formerly Twitter)", "https://x.com/useOrova"], ["Telegram", "https://t.me/+mT-FJs0poLc5OTBl"], ["Discord", DISCORD_URL]] },
   { title: "Company", links: [["Contact", "#build"], ["Terms of Service", "/terms-of-service"], ["Privacy Policy", "/privacy-policy"]] },
 ];
@@ -266,7 +266,10 @@ export default function Home() {
       <footer className="footer wrap">
         <div className="closing">
           <SplitTitle text="Try Orova today" />
-          <Reveal delay={0.3} variants={popIn}>
+          <Reveal delay={0.3} variants={popIn} className="closing-actions">
+            <Button href={DEMO_PATH} variant="secondary">
+              Try demo now
+            </Button>
             <Button href={DOWNLOAD_PATH} arrow>
               Get our app
             </Button>
