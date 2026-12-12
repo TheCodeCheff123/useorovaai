@@ -128,3 +128,74 @@
 
 /* Slide-ins and 3D entrances must never widen the page. clip (not hidden) keeps sticky working. */
 main, .footer { overflow-x: clip; }
+
+/* ---------- Living AI orb ----------
+   Layers, back to front: aura, waves, the Figma orb art, core light, tap ripple.
+   --level (0 to 1) is a simulated voice level set by HeroOrb while Orova speaks. */
+.orb { --level: 0; isolation: isolate; }
+
+/* Soft glow behind the orb with a heartbeat-like double pulse. */
+.orb-aura {
+  position: absolute; inset: 4%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(201, 59, 247, 0.55) 0%, rgba(151, 27, 178, 0.28) 38%, rgba(151, 27, 178, 0) 68%),
+    radial-gradient(circle, rgba(108, 242, 179, 0.22) 0%, rgba(108, 242, 179, 0) 45%);
+  filter: blur(18px);
+  animation: aura-beat 4.2s ease-in-out infinite;
+  opacity: calc(0.75 + var(--level) * 0.25);
+}
+@keyframes aura-beat {
+  0%, 100% { transform: scale(0.94); }
+  14% { transform: scale(1.06); }
+  24% { transform: scale(0.99); }
+  36% { transform: scale(1.04); }
+  60% { transform: scale(0.95); }
+}
+.orb-speaking .orb-aura { animation-duration: 1.6s; }
+
+/* Rings that keep radiating out from the core. */
+.orb-waves { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.orb-waves i {
+  position: absolute; left: 50%; top: 50%; width: 48%; aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; border: 1px solid rgba(237, 154, 255, 0.5);
+  box-shadow: 0 0 24px rgba(201, 59, 247, 0.35), inset 0 0 18px rgba(201, 59, 247, 0.25);
+  opacity: 0; animation: wave-out 6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.orb-waves i:nth-child(2) { animation-delay: 2s; }
+.orb-waves i:nth-child(3) { animation-delay: 4s; }
+@keyframes wave-out {
+  0% { scale: 0.9; opacity: 0; }
+  12% { opacity: 0.7; }
+  100% { scale: 2.05; opacity: 0; }
+}
+
+/* The orb itself: a slow breath, plus a lift with the voice level. */
+.orb-art {
+  animation: orb-breathe 5.2s ease-in-out infinite;
+  scale: calc(1 + var(--level) * 0.025);
+}
+@keyframes orb-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.025) rotate(1.5deg); }
+}
+
+/* Light inside the core: breathes when idle, flickers with the voice when speaking. */
+.orb-core {
+  position: absolute; left: 50%; top: 50%; width: 47.6%; aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 235, 255, 0.5) 0%, rgba(201, 59, 247, 0.45) 30%, rgba(201, 59, 247, 0) 70%),
+    radial-gradient(circle at 50% 35%, rgba(108, 242, 179, 0.35) 0%, rgba(108, 242, 179, 0) 55%);
+  opacity: calc(0.3 + var(--level) * 0.7);
+  scale: calc(1 + var(--level) * 0.14);
+  animation: core-glow 3.4s ease-in-out infinite;
+}
+@keyframes core-glow {
+  0%, 100% { filter: brightness(0.85); }
+  50% { filter: brightness(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-aura, .orb-waves i, .orb-art, .orb-core { animation: none; }
+  .orb-waves { display: none; }
+}
